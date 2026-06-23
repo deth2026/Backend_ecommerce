@@ -44,7 +44,7 @@
                                 <td class="ps-4">{{ $product->id }}</td>
                                 <td>
                                     @if($product->image)
-                                        <img src="{{ asset('uploads/products/' . $product->image) }}" alt="{{ $product->name }}" class="rounded" width="48" height="48" style="object-fit: cover;">
+                                        <img src="{{ asset('storage/products/' . $product->image) }}" alt="{{ $product->name }}" class="rounded" width="48" height="48" style="object-fit: cover;">
                                     @else
                                         <div class="bg-light rounded d-flex align-items-center justify-content-center" width="48" height="48" style="width:48px;height:48px;">
                                             <i class="bi bi-image text-muted"></i>

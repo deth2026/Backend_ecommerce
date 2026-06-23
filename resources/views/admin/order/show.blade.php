@@ -50,7 +50,7 @@
                                         <td class="ps-4">
                                             <div class="d-flex align-items-center gap-3">
                                                 @if($item->product->image ?? false)
-                                                    <img src="{{ asset('uploads/products/' . $item->product->image) }}" alt="{{ $item->product->name }}" class="rounded" width="48" height="48" style="object-fit: cover;">
+                                                    <img src="{{ asset('storage/products/' . $item->product->image) }}" alt="{{ $item->product->name }}" class="rounded" width="48" height="48" style="object-fit: cover;">
                                                 @else
                                                     <div class="bg-light rounded d-flex align-items-center justify-content-center" style="width:48px;height:48px;">
                                                         <i class="bi bi-box-seam text-muted"></i>

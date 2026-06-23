@@ -48,7 +48,7 @@ class ProductController extends Controller
             $imageName = time().'_'.$request->image->getClientOriginalName();
 
             $request->image->move(
-                public_path('uploads/products'),
+                storage_path('app/public/products'),
                 $imageName
             );
         }
@@ -102,7 +102,7 @@ class ProductController extends Controller
             $imageName = time().'_'.$request->image->getClientOriginalName();
 
             $request->image->move(
-                public_path('uploads/products'),
+                storage_path('app/public/products'),
                 $imageName
             );
         }

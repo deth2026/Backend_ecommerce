@@ -75,7 +75,7 @@
                             <label class="form-label fw-semibold">Current Image</label>
                             <div class="border rounded-3 p-3 text-center bg-light mb-3">
                                 @if($product->image)
-                                    <img src="{{ asset('uploads/products/' . $product->image) }}" alt="{{ $product->name }}" class="img-fluid rounded" style="max-height: 200px; object-fit: cover;">
+                                    <img src="{{ asset('storage/products/' . $product->image) }}" alt="{{ $product->name }}" class="img-fluid rounded" style="max-height: 200px; object-fit: cover;">
                                 @else
                                     <div class="d-flex align-items-center justify-content-center" style="height: 150px;">
                                         <i class="bi bi-image text-muted" style="font-size: 2.5rem;"></i>
