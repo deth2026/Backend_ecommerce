@@ -28,7 +28,7 @@ class CartController extends Controller
         return response()->json([
             'status' => true,
             'total' => $total,
-            'data' => $cartItems
+            'data' => $cartItems,
         ]);
     }
 
@@ -39,13 +39,13 @@ class CartController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'product_id' => 'required|exists:products,id',
-            'quantity' => 'required|integer|min:1'
+            'quantity' => 'required|integer|min:1',
         ]);
 
         if ($validator->fails()) {
             return response()->json([
                 'status' => false,
-                'errors' => $validator->errors()
+                'errors' => $validator->errors(),
             ], 422);
         }
 
@@ -62,13 +62,13 @@ class CartController extends Controller
             Cart::create([
                 'user_id' => $request->user()->id,
                 'product_id' => $request->product_id,
-                'quantity' => $request->quantity
+                'quantity' => $request->quantity,
             ]);
         }
 
         return response()->json([
             'status' => true,
-            'message' => 'Product added to cart'
+            'message' => 'Product added to cart',
         ]);
     }
 
@@ -78,33 +78,33 @@ class CartController extends Controller
     public function update(Request $request, $id)
     {
         $validator = Validator::make($request->all(), [
-            'quantity' => 'required|integer|min:1'
+            'quantity' => 'required|integer|min:1',
         ]);
 
         if ($validator->fails()) {
             return response()->json([
                 'status' => false,
-                'errors' => $validator->errors()
+                'errors' => $validator->errors(),
             ], 422);
         }
 
         $cart = Cart::where('user_id', $request->user()->id)
             ->find($id);
 
-        if (!$cart) {
+        if (! $cart) {
             return response()->json([
                 'status' => false,
-                'message' => 'Cart item not found'
+                'message' => 'Cart item not found',
             ], 404);
         }
 
         $cart->update([
-            'quantity' => $request->quantity
+            'quantity' => $request->quantity,
         ]);
 
         return response()->json([
             'status' => true,
-            'message' => 'Cart updated successfully'
+            'message' => 'Cart updated successfully',
         ]);
     }
 
@@ -116,10 +116,10 @@ class CartController extends Controller
         $cart = Cart::where('user_id', $request->user()->id)
             ->find($id);
 
-        if (!$cart) {
+        if (! $cart) {
             return response()->json([
                 'status' => false,
-                'message' => 'Cart item not found'
+                'message' => 'Cart item not found',
             ], 404);
         }
 
@@ -127,7 +127,7 @@ class CartController extends Controller
 
         return response()->json([
             'status' => true,
-            'message' => 'Removed from cart'
+            'message' => 'Removed from cart',
         ]);
     }
 }

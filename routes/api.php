@@ -1,4 +1,5 @@
 <?php
+
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CartController;
 use App\Http\Controllers\Api\CategoryController;
@@ -14,7 +15,7 @@ Route::get('/health', function () {
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 
-// protected 
+// protected
 Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/profile', [AuthController::class, 'profile']);
@@ -22,7 +23,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/wishlist', [WishlistController::class, 'index']);
     Route::post('/wishlist', [WishlistController::class, 'store']);
-    Route::delete('/wishlist/{productId}',[WishlistController::class, 'destroy']);
+    Route::delete('/wishlist/{productId}', [WishlistController::class, 'destroy']);
 
     Route::get('/cart', [CartController::class, 'index']);
     Route::post('/cart', [CartController::class, 'store']);
@@ -33,9 +34,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/orders', [OrderController::class, 'index']);
     Route::get('/orders/{id}', [OrderController::class, 'show']);
 
-
     Route::post('/reviews', [ReviewController::class, 'store']);
-
 
 });
 
@@ -53,4 +52,4 @@ Route::get(
 Route::get('/products/{id}', [ProductController::class, 'show']);
 
 // review
-Route::get('/products/{productId}/reviews',[ReviewController::class, 'index']);
+Route::get('/products/{productId}/reviews', [ReviewController::class, 'index']);

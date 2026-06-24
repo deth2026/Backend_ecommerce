@@ -14,7 +14,7 @@ class OrderController extends Controller
      */
     public function index()
     {
-        $orders = Order::with('user')
+        $orders = Order::with(['user', 'orderItems'])
             ->latest()
             ->get();
 
@@ -28,7 +28,7 @@ class OrderController extends Controller
     {
         $order = Order::with([
             'user',
-            'orderItems.product'
+            'orderItems.product',
         ])->findOrFail($id);
 
         return view('admin.order.show', compact('order'));
@@ -40,7 +40,7 @@ class OrderController extends Controller
     public function updateStatus(Request $request, $id)
     {
         $validator = Validator::make($request->all(), [
-            'status' => 'required|in:pending,processing,completed,cancelled'
+            'status' => 'required|in:pending,processing,completed,cancelled',
         ]);
 
         if ($validator->fails()) {
@@ -50,7 +50,7 @@ class OrderController extends Controller
         $order = Order::findOrFail($id);
 
         $order->update([
-            'status' => $request->status
+            'status' => $request->status,
         ]);
 
         return redirect()

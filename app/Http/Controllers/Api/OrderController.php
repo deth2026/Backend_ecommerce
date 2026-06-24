@@ -23,7 +23,7 @@ class OrderController extends Controller
         if ($cartItems->isEmpty()) {
             return response()->json([
                 'status' => false,
-                'message' => 'Cart is empty'
+                'message' => 'Cart is empty',
             ], 400);
         }
 
@@ -40,7 +40,7 @@ class OrderController extends Controller
             $order = Order::create([
                 'user_id' => $request->user()->id,
                 'total_amount' => $totalAmount,
-                'status' => 'pending'
+                'status' => 'pending',
             ]);
 
             foreach ($cartItems as $item) {
@@ -49,7 +49,7 @@ class OrderController extends Controller
                     'order_id' => $order->id,
                     'product_id' => $item->product_id,
                     'quantity' => $item->quantity,
-                    'price' => $item->product->price
+                    'price' => $item->product->price,
                 ]);
             }
 
@@ -61,7 +61,7 @@ class OrderController extends Controller
             return response()->json([
                 'status' => true,
                 'message' => 'Order created successfully',
-                'order_id' => $order->id
+                'order_id' => $order->id,
             ]);
 
         } catch (\Exception $e) {
@@ -70,7 +70,7 @@ class OrderController extends Controller
 
             return response()->json([
                 'status' => false,
-                'message' => $e->getMessage()
+                'message' => $e->getMessage(),
             ], 500);
         }
     }
@@ -86,7 +86,7 @@ class OrderController extends Controller
 
         return response()->json([
             'status' => true,
-            'data' => $orders
+            'data' => $orders,
         ]);
     }
 
@@ -95,21 +95,21 @@ class OrderController extends Controller
      */
     public function show(Request $request, $id)
     {
-            $order = Order::with('orderItems.product')
+        $order = Order::with('orderItems.product')
             ->where('user_id', $request->user()->id)
             ->where('id', $id)
             ->first();
 
-        if (!$order) {
+        if (! $order) {
             return response()->json([
                 'status' => false,
-                'message' => 'Order not found'
+                'message' => 'Order not found',
             ], 404);
         }
 
         return response()->json([
             'status' => true,
-            'data' => $order
+            'data' => $order,
         ]);
     }
 }

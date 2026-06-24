@@ -25,7 +25,7 @@
                 <table class="table table-hover mb-0 align-middle">
                     <thead class="bg-light">
                         <tr>
-                            <th class="ps-4">#</th>
+                            <th class="ps-4">Id</th>
                             <th>User</th>
                             <th>Email</th>
                             <th>Role</th>
@@ -36,7 +36,7 @@
                     <tbody>
                         @forelse($users as $user)
                             <tr>
-                                <td class="ps-4">{{ $user->id }}</td>
+                                <td class="ps-4">#{{ $loop->iteration }}</td>
                                 <td>
                                     <div class="d-flex align-items-center gap-2">
                                         <div class="bg-secondary bg-opacity-10 text-secondary rounded-circle d-flex align-items-center justify-content-center" style="width:36px;height:36px;font-size:0.8rem;font-weight:600;">

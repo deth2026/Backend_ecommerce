@@ -103,7 +103,7 @@
                             <tbody>
                                 @forelse($latestOrders as $order)
                                     <tr>
-                                        <td class="ps-4 fw-semibold">#{{ $order->id }}</td>
+                                        <td class="ps-4 fw-semibold">{{ $order->id }}</td>
                                         <td>{{ $order->user->name ?? 'Unknown' }}</td>
                                         <td class="fw-semibold">${{ number_format($order->total_amount, 2) }}</td>
                                         <td>

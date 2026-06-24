@@ -17,13 +17,14 @@ class AuthController extends Controller
     {
         $credentials = $request->validate([
             'email' => 'required|email',
-            'password' => 'required'
+            'password' => 'required',
         ]);
 
         if (Auth::attempt($credentials)) {
 
             if (Auth::user()->role !== 'admin') {
                 Auth::logout();
+
                 return back()->with('error', 'Access denied');
             }
 
@@ -36,6 +37,7 @@ class AuthController extends Controller
     public function logout()
     {
         Auth::logout();
+
         return redirect('/admin/login');
     }
 }

@@ -39,7 +39,7 @@
                     <tbody>
                         @forelse($categories as $category)
                             <tr>
-                                <td class="ps-4">{{ $category->id }}</td>
+                                <td class="ps-4">{{ $loop->iteration }}</td>
                                 <td class="fw-semibold">{{ $category->name }}</td>
                                 <td><span class="badge bg-light text-dark border">{{ $category->slug }}</span></td>
                                 <td class="text-muted small">{{ Str::limit($category->description, 60) }}</td>

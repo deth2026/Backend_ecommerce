@@ -1,8 +1,10 @@
 <?php
+
 namespace App\Http\Controllers\Admin;
+
 use App\Http\Controllers\Controller;
-use App\Models\Product;
 use App\Models\Category;
+use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
@@ -32,7 +34,7 @@ class ProductController extends Controller
             'name' => 'required|max:255',
             'price' => 'required|numeric',
             'stock' => 'required|integer',
-            'image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048'
+            'image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ]);
 
         if ($validator->fails()) {
@@ -60,7 +62,7 @@ class ProductController extends Controller
             'description' => $request->description,
             'price' => $request->price,
             'stock' => $request->stock,
-            'image' => $imageName
+            'image' => $imageName,
         ]);
 
         return redirect('/admin/products')
@@ -86,7 +88,7 @@ class ProductController extends Controller
             'category_id' => 'required',
             'name' => 'required|max:255',
             'price' => 'required|numeric',
-            'stock' => 'required|integer'
+            'stock' => 'required|integer',
         ]);
 
         if ($validator->fails()) {
@@ -114,7 +116,7 @@ class ProductController extends Controller
             'description' => $request->description,
             'price' => $request->price,
             'stock' => $request->stock,
-            'image' => $imageName
+            'image' => $imageName,
         ]);
 
         return redirect('/admin/products')

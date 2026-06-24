@@ -31,6 +31,4 @@ use OpenApi\Attributes as OA;
         new OA\Property(property: 'email', type: 'string', example: 'john@example.com'),
     ]
 )]
-class OpenApi
-{
-}
+class OpenApi {}

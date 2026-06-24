@@ -17,7 +17,7 @@ class CategoryController extends Controller
         return response()->json([
             'status' => true,
             'message' => 'Categories retrieved successfully',
-            'data' => $categories
+            'data' => $categories,
         ]);
     }
 
@@ -28,16 +28,16 @@ class CategoryController extends Controller
     {
         $category = Category::find($id);
 
-        if (!$category) {
+        if (! $category) {
             return response()->json([
                 'status' => false,
-                'message' => 'Category not found'
+                'message' => 'Category not found',
             ], 404);
         }
 
         return response()->json([
             'status' => true,
-            'data' => $category
+            'data' => $category,
         ]);
     }
 }

@@ -20,7 +20,7 @@ class ProductController extends Controller
         return response()->json([
             'status' => true,
             'message' => 'Products retrieved successfully',
-            'data' => $products
+            'data' => $products,
         ]);
     }
 
@@ -31,19 +31,19 @@ class ProductController extends Controller
     {
         $product = Product::with([
             'category',
-            'reviews.user'
+            'reviews.user',
         ])->find($id);
 
-        if (!$product) {
+        if (! $product) {
             return response()->json([
                 'status' => false,
-                'message' => 'Product not found'
+                'message' => 'Product not found',
             ], 404);
         }
 
         return response()->json([
             'status' => true,
-            'data' => $product
+            'data' => $product,
         ]);
     }
 
@@ -60,7 +60,7 @@ class ProductController extends Controller
 
         return response()->json([
             'status' => true,
-            'data' => $products
+            'data' => $products,
         ]);
     }
 
@@ -75,7 +75,7 @@ class ProductController extends Controller
 
         return response()->json([
             'status' => true,
-            'data' => $products
+            'data' => $products,
         ]);
     }
 }

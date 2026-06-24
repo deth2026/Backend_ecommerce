@@ -12,7 +12,7 @@ class Order extends Model
     protected $fillable = [
         'user_id',
         'total_amount',
-        'status'
+        'status',
     ];
 
     public function user()
@@ -21,6 +21,11 @@ class Order extends Model
     }
 
     public function orderItems()
+    {
+        return $this->hasMany(OrderItem::class);
+    }
+
+    public function items()
     {
         return $this->hasMany(OrderItem::class);
     }

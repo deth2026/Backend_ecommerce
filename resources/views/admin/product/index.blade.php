@@ -41,7 +41,7 @@
                     <tbody>
                         @forelse($products as $product)
                             <tr>
-                                <td class="ps-4">{{ $product->id }}</td>
+                                <td class="ps-4">{{ $loop->iteration }}</td>
                                 <td>
                                     @if($product->image)
                                         <img src="{{ asset('storage/products/' . $product->image) }}" alt="{{ $product->name }}" class="rounded" width="48" height="48" style="object-fit: cover;">

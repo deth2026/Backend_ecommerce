@@ -21,7 +21,7 @@ class WishlistController extends Controller
 
         return response()->json([
             'status' => true,
-            'data' => $wishlist
+            'data' => $wishlist,
         ]);
     }
 
@@ -31,7 +31,7 @@ class WishlistController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'product_id' => 'required|exists:products,id'
+            'product_id' => 'required|exists:products,id',
         ]);
 
         $exists = Wishlist::where('user_id', $request->user()->id)
@@ -41,18 +41,18 @@ class WishlistController extends Controller
         if ($exists) {
             return response()->json([
                 'status' => false,
-                'message' => 'Product already in wishlist'
+                'message' => 'Product already in wishlist',
             ], 409);
         }
 
         Wishlist::create([
             'user_id' => $request->user()->id,
-            'product_id' => $request->product_id
+            'product_id' => $request->product_id,
         ]);
 
         return response()->json([
             'status' => true,
-            'message' => 'Added to wishlist'
+            'message' => 'Added to wishlist',
         ]);
     }
 
@@ -67,7 +67,7 @@ class WishlistController extends Controller
 
         return response()->json([
             'status' => true,
-            'message' => 'Removed from wishlist'
+            'message' => 'Removed from wishlist',
         ]);
     }
 }

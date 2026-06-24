@@ -21,7 +21,7 @@ class ReviewController extends Controller
 
         return response()->json([
             'status' => true,
-            'data' => $reviews
+            'data' => $reviews,
         ]);
     }
 
@@ -33,13 +33,13 @@ class ReviewController extends Controller
         $validator = Validator::make($request->all(), [
             'product_id' => 'required|exists:products,id',
             'rating' => 'required|integer|min:1|max:5',
-            'comment' => 'required|string'
+            'comment' => 'required|string',
         ]);
 
         if ($validator->fails()) {
             return response()->json([
                 'status' => false,
-                'errors' => $validator->errors()
+                'errors' => $validator->errors(),
             ], 422);
         }
 
@@ -47,13 +47,13 @@ class ReviewController extends Controller
             'user_id' => $request->user()->id,
             'product_id' => $request->product_id,
             'rating' => $request->rating,
-            'comment' => $request->comment
+            'comment' => $request->comment,
         ]);
 
         return response()->json([
             'status' => true,
             'message' => 'Review submitted successfully',
-            'data' => $review
+            'data' => $review,
         ]);
     }
 }

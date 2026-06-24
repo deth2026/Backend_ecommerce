@@ -10,7 +10,7 @@
             <a href="{{ route('admin.orders.index') }}" class="btn btn-light btn-sm mb-2">
                 <i class="bi bi-arrow-left me-1"></i> Back to Orders
             </a>
-            <h4 class="fw-bold mb-1">Order #{{ $order->id }}</h4>
+            <h4 class="fw-bold mb-1">Order{{ $order->id }}</h4>
             <p class="text-muted small mb-0">Placed on {{ $order->created_at->format('F j, Y \a\t g:i A') }}</p>
         </div>
         <div>
