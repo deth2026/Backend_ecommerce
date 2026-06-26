@@ -9,6 +9,11 @@ class Product extends Model
 {
     use HasFactory;
 
+    protected $appends = [
+        'is_in_stock',
+        'can_be_added_to_cart',
+    ];
+
     protected $fillable = [
         'category_id',
         'name',
@@ -42,5 +47,15 @@ class Product extends Model
     public function reviews()
     {
         return $this->hasMany(Review::class);
+    }
+
+    public function getIsInStockAttribute(): bool
+    {
+        return $this->stock > 0;
+    }
+
+    public function getCanBeAddedToCartAttribute(): bool
+    {
+        return $this->stock > 0;
     }
 }

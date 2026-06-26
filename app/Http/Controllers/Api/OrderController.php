@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Cart;
 use App\Models\Order;
 use App\Models\OrderItem;
+use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -27,36 +28,61 @@ class OrderController extends Controller
             ], 400);
         }
 
-        DB::beginTransaction();
-
         try {
+            $order = DB::transaction(function () use ($cartItems, $request) {
+                $productQuantities = $cartItems
+                    ->groupBy('product_id')
+                    ->map(fn ($items) => $items->sum('quantity'));
 
-            $totalAmount = 0;
+                $productIds = $productQuantities->keys()->values();
 
-            foreach ($cartItems as $item) {
-                $totalAmount += $item->product->price * $item->quantity;
-            }
+                $products = Product::whereIn('id', $productIds)
+                    ->lockForUpdate()
+                    ->get()
+                    ->keyBy('id');
 
-            $order = Order::create([
-                'user_id' => $request->user()->id,
-                'total_amount' => $totalAmount,
-                'status' => 'pending',
-            ]);
+                foreach ($productQuantities as $productId => $quantity) {
+                    $product = $products->get($productId);
 
-            foreach ($cartItems as $item) {
+                    if (! $product) {
+                        throw new \RuntimeException('One or more products in the cart were not found');
+                    }
 
-                OrderItem::create([
-                    'order_id' => $order->id,
-                    'product_id' => $item->product_id,
-                    'quantity' => $item->quantity,
-                    'price' => $item->product->price,
+                    if ($product->stock < $quantity) {
+                        throw new \RuntimeException("{$product->name} is out of stock");
+                    }
+                }
+
+                $totalAmount = 0;
+
+                foreach ($cartItems as $item) {
+                    $product = $products->get($item->product_id);
+                    $totalAmount += $product->price * $item->quantity;
+                }
+
+                $order = Order::create([
+                    'user_id' => $request->user()->id,
+                    'total_amount' => $totalAmount,
+                    'status' => 'pending',
                 ]);
-            }
 
-            Cart::where('user_id', $request->user()->id)
-                ->delete();
+                foreach ($cartItems as $item) {
+                    $product = $products->get($item->product_id);
 
-            DB::commit();
+                    OrderItem::create([
+                        'order_id' => $order->id,
+                        'product_id' => $item->product_id,
+                        'quantity' => $item->quantity,
+                        'price' => $product->price,
+                    ]);
+
+                    $product->decrement('stock', $item->quantity);
+                }
+
+                Cart::where('user_id', $request->user()->id)->delete();
+
+                return $order;
+            });
 
             return response()->json([
                 'status' => true,
@@ -64,9 +90,14 @@ class OrderController extends Controller
                 'order_id' => $order->id,
             ]);
 
-        } catch (\Exception $e) {
+        } catch (\RuntimeException $e) {
 
-            DB::rollBack();
+            return response()->json([
+                'status' => false,
+                'message' => $e->getMessage(),
+            ], 409);
+
+        } catch (\Throwable $e) {
 
             return response()->json([
                 'status' => false,

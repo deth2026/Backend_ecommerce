@@ -49,14 +49,23 @@
                                     <tr>
                                         <td class="ps-4">
                                             <div class="d-flex align-items-center gap-3">
-                                                @if($item->product->image ?? false)
-                                                    <img src="{{ asset('storage/products/' . $item->product->image) }}" alt="{{ $item->product->name }}" class="rounded" width="48" height="48" style="object-fit: cover;">
+                                                @if($item->product?->image)
+                                                    <img src="{{ asset('storage/products/' . $item->product->image) }}" alt="{{ $item->product?->name ?? 'Deleted Product' }}" class="rounded" width="48" height="48" style="object-fit: cover;">
                                                 @else
                                                     <div class="bg-light rounded d-flex align-items-center justify-content-center" style="width:48px;height:48px;">
                                                         <i class="bi bi-box-seam text-muted"></i>
                                                     </div>
                                                 @endif
-                                                <span class="fw-medium">{{ $item->product->name ?? 'Deleted Product' }}</span>
+                                                <div>
+                                                    <div class="fw-medium">{{ $item->product?->name ?? 'Deleted Product' }}</div>
+                                                    @if($item->product)
+                                                        @if($item->product->stock > 0)
+                                                            <span class="badge bg-success bg-opacity-10 text-success mt-1">In stock: {{ $item->product->stock }}</span>
+                                                        @else
+                                                            <span class="badge bg-danger bg-opacity-10 text-danger mt-1">Out of stock</span>
+                                                        @endif
+                                                    @endif
+                                                </div>
                                             </div>
                                         </td>
                                         <td>${{ number_format($item->price, 2) }}</td>

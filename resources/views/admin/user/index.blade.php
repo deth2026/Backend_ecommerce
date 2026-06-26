@@ -36,7 +36,7 @@
                     <tbody>
                         @forelse($users as $user)
                             <tr>
-                                <td class="ps-4">#{{ $loop->iteration }}</td>
+                                <td class="ps-4">{{ $loop->iteration }}</td>
                                 <td>
                                     <div class="d-flex align-items-center gap-2">
                                         <div class="bg-secondary bg-opacity-10 text-secondary rounded-circle d-flex align-items-center justify-content-center" style="width:36px;height:36px;font-size:0.8rem;font-weight:600;">

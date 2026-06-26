@@ -4,6 +4,7 @@ namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
 use App\Models\Cart;
+use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 
@@ -22,7 +23,9 @@ class CartController extends Controller
         $total = 0;
 
         foreach ($cartItems as $item) {
-            $total += $item->product->price * $item->quantity;
+            if ($item->product) {
+                $total += $item->product->price * $item->quantity;
+            }
         }
 
         return response()->json([
@@ -49,9 +52,27 @@ class CartController extends Controller
             ], 422);
         }
 
+        $product = Product::find($request->product_id);
+
+        if (! $product || $product->stock <= 0) {
+            return response()->json([
+                'status' => false,
+                'message' => 'Product is out of stock',
+            ], 409);
+        }
+
         $cart = Cart::where('user_id', $request->user()->id)
             ->where('product_id', $request->product_id)
             ->first();
+
+        $requestedQuantity = ($cart?->quantity ?? 0) + (int) $request->quantity;
+
+        if ($requestedQuantity > $product->stock) {
+            return response()->json([
+                'status' => false,
+                'message' => 'Requested quantity exceeds available stock',
+            ], 409);
+        }
 
         if ($cart) {
 
@@ -89,6 +110,7 @@ class CartController extends Controller
         }
 
         $cart = Cart::where('user_id', $request->user()->id)
+            ->with('product')
             ->find($id);
 
         if (! $cart) {
@@ -96,6 +118,20 @@ class CartController extends Controller
                 'status' => false,
                 'message' => 'Cart item not found',
             ], 404);
+        }
+
+        if (! $cart->product || $cart->product->stock <= 0) {
+            return response()->json([
+                'status' => false,
+                'message' => 'Product is out of stock',
+            ], 409);
+        }
+
+        if ((int) $request->quantity > $cart->product->stock) {
+            return response()->json([
+                'status' => false,
+                'message' => 'Requested quantity exceeds available stock',
+            ], 409);
         }
 
         $cart->update([
