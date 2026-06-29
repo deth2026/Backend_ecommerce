@@ -14,7 +14,7 @@
                 </h4>
                 <p class="text-muted mb-0">Here's what's happening with your store today.</p>
             </div>
-            <a href="{{ route('admin.products.create') }}" class="btn btn-primary-custom text-white">
+            <a href="{{ route('admin.products.create') }}" class="btn btn-primary text-white">
                 <i class="bi bi-plus-lg me-1"></i> New Product
             </a>
         </div>

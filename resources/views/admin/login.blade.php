@@ -37,7 +37,7 @@
 
         .login-illustration {
             flex: 1;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #f56f08 0%, #d45a00 100%);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -170,9 +170,9 @@
 
         .form-control:focus {
             outline: none;
-            border-color: #667eea;
+            border-color: #f56f08;
             background: white;
-            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+            box-shadow: 0 0 0 4px rgba(245, 111, 8, 0.1);
         }
 
         .form-control::placeholder {
@@ -182,7 +182,7 @@
         .btn-login {
             width: 100%;
             padding: 14px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #f56f08 0%, #d45a00 100%);
             color: white;
             border: none;
             border-radius: 12px;
@@ -190,12 +190,12 @@
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s;
-            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+            box-shadow: 0 4px 12px rgba(245, 111, 8, 0.3);
         }
 
         .btn-login:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+            box-shadow: 0 8px 20px rgba(245, 111, 8, 0.4);
         }
 
         .btn-login:active {
@@ -233,7 +233,7 @@
         }
 
         .form-footer i {
-            color: #667eea;
+            color: #f56f08;
         }
 
         @media (max-width: 768px) {

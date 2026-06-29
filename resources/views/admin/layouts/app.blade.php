@@ -8,6 +8,18 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --admin-primary: #1398d6;
+            --admin-primary-dark: #419cd0;
+            --admin-primary-rgb: 19, 152, 214;
+        }
+
+        .text-primary { color: var(--admin-primary) !important; }
+        .btn-primary { background-color: var(--admin-primary) !important; border-color: var(--admin-primary) !important; }
+        .btn-primary:hover { background-color: var(--admin-primary-dark) !important; border-color: var(--admin-primary-dark) !important; }
+        .btn-outline-primary { color: var(--admin-primary) !important; border-color: var(--admin-primary) !important; }
+        .btn-outline-primary:hover { background-color: var(--admin-primary) !important; border-color: var(--admin-primary) !important; color: #fff !important; }
+
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Inter', sans-serif; background: #f1f5f9; min-height: 100vh; }
 
@@ -17,7 +29,7 @@
             left: 0;
             width: 260px;
             height: 100vh;
-            background: linear-gradient(180deg, #1e1b4b 0%, #312e81 100%);
+            background: linear-gradient(180deg, #1d7481 0%, #157b83 100%);
             padding: 24px 16px;
             display: flex;
             flex-direction: column;
@@ -42,7 +54,7 @@
         }
 
         .nav-section {
-            color: #818cf8;
+            color: rgba(255, 255, 255, 0.6);
             font-size: 0.7rem;
             font-weight: 600;
             text-transform: uppercase;
@@ -67,7 +79,7 @@
             align-items: center;
             gap: 12px;
             padding: 10px 12px;
-            color: #c7d2fe;
+            color: rgba(255, 255, 255, 0.8);
             text-decoration: none;
             border-radius: 10px;
             font-size: 0.9rem;
@@ -81,9 +93,9 @@
         }
 
         .sidebar-nav a.active {
-            background: rgba(102, 126, 234, 0.3);
+            background: rgba(var(--admin-primary-rgb), 0.2);
             color: white;
-            box-shadow: inset 3px 0 0 #667eea;
+            box-shadow: inset 3px 0 0 var(--admin-primary);
         }
 
         .sidebar-nav a i {
@@ -103,7 +115,7 @@
             align-items: center;
             gap: 12px;
             padding: 10px 12px;
-            color: #fca5a5;
+            color: #ec4343;
             text-decoration: none;
             border-radius: 10px;
             font-size: 0.9rem;
@@ -158,7 +170,7 @@
             border: none;
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
             transition: all 0.3s ease;
-            border-left: 4px solid #667eea;
+            border-left: 4px solid var(--admin-primary);
             height: 100%;
         }
 
